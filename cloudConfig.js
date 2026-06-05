@@ -1,6 +1,8 @@
 const cloudinary = require('cloudinary').v2;
 const { CloudinaryStorage } = require('multer-storage-cloudinary');
 
+console.log("MY SECRET IS:", process.env.CLOUD_API_SECRET);
+
 cloudinary.config({
     cloud_name:  process.env.CLOUD_NAME,
     api_key: process.env.CLOUD_API_KEY,
@@ -11,7 +13,7 @@ const storage = new CloudinaryStorage({
   cloudinary: cloudinary,
   params: {
     folder: 'wanderlust-DEV',
-    allowerdFormats: ["png", "jpg", "jpeg"],
+    allowedFormats: ["png", "jpg", "jpeg"],
   },
 });
 
